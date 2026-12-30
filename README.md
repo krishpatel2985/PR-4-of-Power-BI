@@ -745,7 +745,7 @@ The redesigned report uses a custom **`MidnightHR`** dark-mode theme built for h
 
 * **Project Title**: Enterprise HR Workforce & Talent Analytics Dashboard
 * **Weekly Task Assignment**: Power BI Practical Project 4 (`PR 4`)
-* **Author**: Krishna
+* **Author**: Krish
 * **Primary Tools**: Microsoft Power BI Desktop (`PR_4.pbix`), Power Query (M), DAX, Mermaid.js
 * **Domain Specialization**: Human Resources, People Analytics & Workforce Planning
 * **Dataset Scope**: 250,000 Records (5 relational tables, 50,000 rows each)
