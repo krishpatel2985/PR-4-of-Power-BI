@@ -6,46 +6,26 @@
 [![Power BI Desktop](https://img.shields.io/badge/Power_BI_Desktop-2026-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
 [![DAX Modeling](https://img.shields.io/badge/DAX-Advanced_Expressions-0078D4?style=for-the-badge&logo=microsoftexcel&logoColor=white)](https://learn.microsoft.com/en-us/dax/)
 [![Power Query](https://img.shields.io/badge/Power_Query-M_Engine-2C5E3B?style=for-the-badge&logo=microsoft&logoColor=white)](https://learn.microsoft.com/en-us/power-query/)
-[![HR Analytics](https://img.shields.io/badge/Domain-HR_&_Talent_Analytics-C0272D?style=for-the-badge&logo=target&logoColor=white)]()
+[![HR Analytics](https://img.shields.io/badge/Domain-HR_&_Talent_Analytics-2DD4BF?style=for-the-badge&logo=target&logoColor=black)]()
 [![Status](https://img.shields.io/badge/Tasks-10%2F10_Completed-00C853?style=for-the-badge&logo=checkmarx&logoColor=white)]()
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)]()
 
 <br/>
 
 <p align="center">
-  <b>A production-grade, 3-page interactive Human Resources Intelligence solution modeling 250,000 workforce records across 5 relational tables. Engineered with custom calendar intelligence, row vs. filter context architecture, 25+ explicit DAX measures, time-intelligence attrition modeling via USERELATIONSHIP, and an executive Crimson & Slate UI design system.</b>
+  <b>A production-grade, 3-page interactive Human Resources Intelligence solution modeling 250,000 workforce records across 5 relational tables. Engineered with custom calendar intelligence, row vs. filter context architecture, 25+ explicit DAX measures, time-intelligence attrition modeling via USERELATIONSHIP, persistent left-sidebar navigation, and a redesigned MidnightHR dark-mode UI design system.</b>
 </p>
 
 [📊 Visual Showcase](#-visual-project-showcase--screenshot-analysis) •
-[🎥 Video Walkthrough](#-video-walkthrough--interactive-demo) •
 [📈 Executive KPIs](#-executive-kpi-summary) •
-[🛠️ Tasks Implemented](#️-comprehensive-step-by-step-task-implementation) •
-[🧠 DAX Deep Dive](#-dax-formulations--technical-implementation) •
+[🗄️ Data Architecture](#-dataset-architecture--relational-structure) •
+[🧠 DAX Deep Dive](#-dax-explicit-measures--dynamic-filter-context-tasks-37) •
 [💡 Strategic HR Insights](#-strategic-hr-insights--business-findings) •
-[🚀 Quickstart Guide](#-quickstart--how-to-run)
+[🚀 Quickstart Guide](#-quickstart-how-to-run--reproduce-this-project)
 
 ---
 
 </div>
-
-<br/>
-
-## 🎥 Video Walkthrough & Interactive Demo
-
-<div align="center">
-
-[![Watch Full Demo Video](https://img.shields.io/badge/▶_Watch_Interactive_Demo-Google_Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1Thed4dJfj63LN1VS3UEtvk5PEMAUu6lS/view?usp=sharing)
-&nbsp;
-[![Open Project Recording](https://img.shields.io/badge/Google_Drive-Open_Recording-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1Thed4dJfj63LN1VS3UEtvk5PEMAUu6lS/view?usp=drive_link)
-
-<br/>
-
-> 🎬 **[Click Here to Watch the Complete HR Analytics Walkthrough on Google Drive](https://drive.google.com/file/d/1Thed4dJfj63LN1VS3UEtvk5PEMAUu6lS/view?usp=sharing)**  
-> *Demonstrates dynamic cross-filtering across 6 departments, filter context isolation (`CALCULATE` + `ALL` vs. `ALLEXCEPT`), Year-over-Year hiring ramps, SPLY lag comparisons, and inactive relationship activation via `USERELATIONSHIP()` for YTD attrition analysis.*
-
-</div>
-
----
 
 <br/>
 
@@ -60,8 +40,8 @@
 
 | ⭐ High Performers % | ⏳ Avg Tenure | 🎓 Training Investment | ⚖️ Female Diversity |
 | :---: | :---: | :---: | :---: |
-| **`12.4%`** | **`4.45 Yrs`** | **`$27.0M`** | **`55.31%`** |
-| *Rating 4 or 5* | *Tenure Across Staff* | *Across All Programs* | *Gender Diversity Ratio* |
+| **`12.4%`** | **`4.45 Yrs`** | **`$27.9M`** | **`55.31%`** |
+| *Rating 4 or 5* | *Tenure Across Staff* | *50,000 Sessions ($558.63 Avg)* | *Gender Diversity Ratio* |
 
 </div>
 
@@ -86,9 +66,9 @@
 8. [Theoretical Deep Dive: Row Context vs. Filter Context & Context Transition](#-theoretical-deep-dive-row-context-vs-filter-context--context-transition)
 9. [UI/UX Design System & Executive Canvas Standards](#-uiux-design-system--executive-canvas-standards)
 10. [Visual Project Showcase & Screenshot Analysis](#-visual-project-showcase--screenshot-analysis)
-    - [Exhibit 1: Page 1 — Workforce Overview (Tasks 8, 9, 10.5)](#exhibit-1-page-1--workforce-overview-tasks-8-9-105)
-    - [Exhibit 2: Page 2 — Attrition Analysis (Tasks 7, 9, 10.6)](#exhibit-2-page-2--attrition-analysis-tasks-7-9-106)
-    - [Exhibit 3: Page 3 — Compensation & Training Investment (Tasks 6, 9, 10.7)](#exhibit-3-page-3--compensation--training-investment-tasks-6-9-107)
+    - [Exhibit 1: Page 1 — Workforce Overview (`Images/1. Overview.png`)](#exhibit-1-page-1--workforce-overview)
+    - [Exhibit 2: Page 2 — Attrition Analysis (`Images/2. Attrition.png`)](#exhibit-2-page-2--attrition-analysis)
+    - [Exhibit 3: Page 3 — Compensation & Training (`Images/3. Compensation.png`)](#exhibit-3-page-3--compensation--training)
 11. [Strategic HR Insights & Business Findings](#-strategic-hr-insights--business-findings)
 12. [Step-by-Step Task Completion Matrix](#-step-by-step-task-completion-matrix)
 13. [Quality Assurance & Model Validation Checklist](#-quality-assurance--model-validation-checklist)
@@ -536,21 +516,41 @@ When a user selects **"Software Engineering"** in the `DepartmentType` slicer:
 
 ## 🎨 UI/UX Design System & Executive Canvas Standards
 
-The dashboard adheres to an executive visual design system optimized for corporate HR leadership:
+The redesigned report uses a custom **`MidnightHR`** dark-mode theme built for high-contrast executive readability, clean card separation, and single-click left-sidebar navigation across all 3 pages:
 
-* **Canvas Architecture**: 16:9 widescreen layout (1280 × 720 px) with `#F5F5F5` canvas background and `#FFFFFF` visual card containers.
-* **Corporate Color Palette**:
-  - **Primary Focus / Accent**: Crimson Red (`#C0272D`) applied to primary bar charts, visual accents, and key alerts.
-  - **Secondary Brand Color**: Executive Slate Blue (`#0078D4`) applied to trend lines and donut charts.
-  - **Dark Neutral (Headings & Values)**: Slate Charcoal (`#4A4A4A`) for high contrast and readability.
-  - **Light Neutral (Labels & Subtitles)**: Cool Grey (`#6B7280`).
-  - **Borders & Dividers**: Subtle Light Grey (`#E5E7EB`, 1 pt).
+```
+┌───────────────┬────────────────────────────────────────────────────────────┐
+│ HR Analytics  │ Workforce Overview                                         │
+│ Workforce     ├────────────┬────────────┬────────────┬─────────────────────┤
+│ insights      │ Total_HC   │ Active_HC  │ Attrition  │ Avg_Salary          │
+│               │    50K     │    41K     │   12.7%    │   69.85K            │
+│ [ Overview  ] ├────────────┼────────────┼────────────┼─────────────────────┤
+│ [ Attrition ] │ Gender %   │ HighPerf % │ Avg_Tenure │ Training Cost       │
+│ [ Compensat.] │   55.31%   │   12.4%    │    4.45    │   1.40T             │
+│               ├────────────┴────────────┴────────────┼─────────────────────┤
+│ [Year      ▾] │ Active Headcount by Department       │ Active Headcount    │
+│ [Department▾] │   (Teal Horizontal Bar Chart)        │  by Career Level    │
+│ [Career Lvl▾] │                                      │  (Donut — 41K)      │
+└───────────────┴──────────────────────────────────────┴─────────────────────┘
+```
+
+* **Canvas Architecture**: 16:9 Full HD widescreen layout (`1920 × 1080`, `FitToPage`) with persistent left-sidebar navigation (`Overview`, `Attrition`, `Compensation`) and page-scoped dropdown slicers.
+* **Custom Theme (`MidnightHR.json`) Color Palette**:
+  - **Page Canvas & Outspace**: Deep Obsidian (`#0F1117`).
+  - **Visual Container Surface**: Midnight Slate (`#1A1D27`) with `6 px` rounded corners and zero drop shadows.
+  - **Borders & Gridlines**: Muted Slate (`#2A2F3D`).
+  - **Table / Matrix Surfaces**: Header background `#151823` with Teal (`#2DD4BF`) header text; alternating row background `#202431`.
+  - **Primary Foreground Text**: Off-White (`#F3F4F6`) for titles, headers, and callout contrast.
+  - **Secondary Label Text**: Cool Grey (`#9CA3AF`) for subtitles, axes, and slicer headers.
+  - **8-Color Multi-Accent Data Palette**:
+    - Teal (`#2DD4BF`) • Amber (`#FBBF24`) • Violet (`#A78BFA`) • Coral/Rose (`#FB7185`)
+    - Sky Blue (`#38BDF8`) • Lime Green (`#A3E635`) • Orange (`#FB923C`) • Fuchsia (`#E879F9`)
 * **Typography Standards**:
-  - **KPI Card Values**: 28 pt, Bold, Charcoal (`#4A4A4A`).
-  - **Category Labels**: 11 pt, Regular, Grey (`#6B7280`).
-  - **Visual Titles**: 12 pt, Bold, Charcoal (`#4A4A4A`).
-  - **Data Labels**: 10 pt, Regular, Charcoal (`#4A4A4A`).
-* **Visual Precision**: Snap to Grid enabled with strict 8-pixel alignment and zero visual overlap.
+  - **Visual Titles**: `Segoe UI Semibold`, 14 pt, Off-White (`#F3F4F6`).
+  - **Category / Axis Labels**: `Segoe UI`, 11 pt, Cool Grey (`#9CA3AF`).
+  - **KPI Card Values**: `DIN`, 32 pt, multi-accent per card for instant scannability.
+* **Persistent Navigation**:
+  - Active page button is filled in Teal (`#2DD4BF`) with dark text; inactive page buttons render with thin `#2A2F3D` outline borders on the dark sidebar.
 
 ---
 
@@ -558,73 +558,82 @@ The dashboard adheres to an executive visual design system optimized for corpora
 
 ---
 
-### Exhibit 1: Page 1 — Workforce Overview (Tasks 8, 9, 10.5)
+### Exhibit 1: Page 1 — Workforce Overview
+> **Screenshot File**: [`Images/1. Overview.png`](Images/1.%20Overview.png)  
+> **Dimensions**: `1432 x 801` | **Visual Layout**: Left Sidebar Navigation & Slicers, 8 Multi-Accent KPI Cards (2×4), Bar Chart & Donut Chart
 
-![HR Workforce Overview Dashboard](assets/page1.png)
+<div align="center">
+  <img src="Images/1.%20Overview.png" width="95%" alt="HR Analytics Workforce Overview Dashboard" />
+</div>
 
-#### 🔍 Technical & Analytical Breakdown:
-* **8-Card Executive KPI Banner (Tasks 8.1–8.4)**:
-  * **Total Employees (`50K`)**: Evaluates `[Total_Headcount]`, establishing total historical employee records.
-  * **Active Employees (`41K`)**: Evaluates `[Active_Headcount]`, confirming 82.1% active workforce capacity.
-  * **Attrition Rate (`12.7%`)**: Evaluates `[Attrition_Rate_%]`, formatted as 1 decimal place.
-  * **Average Salary (`$69.85K`)**: Evaluates `[Avg_Salary]`, formatted as Currency with 0 decimal places.
-  * **High Performers % (`12.4%`)**: Evaluates `[High_Performer_%]`, tracking employees rated 4 or 5.
-  * **Avg Tenure (`4.45 Yrs`)**: Evaluates `[Avg_Tenure]`, computed from the `Tenure_Years` row context column.
-  * **Training Investment (`$1.40T`)**: Evaluates `[Total_Training_Cost]`, reflecting cumulative professional development spend.
-  * **Female % (`55.31%`)**: Evaluates `[Gender_Diversity_Ratio]`, verifying positive gender parity across the firm.
-* **Active Headcount by Department (Task 9.1)**:
-  * Clustered horizontal bar chart sorted descending in Crimson Red (`#C0272D`) with data labels.
-  * Highlights massive operational concentration in **Production (`26.7K`)**, followed by **IT/IS (`6.2K`)**, **Sales (`4.9K`)**, **Software Engineering (`1.5K`)**, **Admin Offices (`1.3K`)**, and **Executive Office (`0.4K`)**.
-* **Workforce by Career Level Band (Task 9.5)**:
-  * Donut chart visualizing seniority distribution based on the `Career_Level_Band` calculated column.
-  * Shows **Senior Level (`26K`, 64.11%)** as the organizational backbone, alongside **Mid Level (`15K`, 35.89%)**, with total active headcount (`41K`) anchored in the donut center.
-* **Interactive Slicers (Tasks 10.1–10.3)**:
-  * `Year` tile slicer (`DimDate[Year]`) driving all temporal measures.
-  * `DepartmentType` dropdown slicer enabling instant departmental isolation.
-  * `Career_Level_Band` 4-tile slicer (`Entry Level`, `Mid Level`, `Senior Level`, `Select all`).
+#### Visual & Analytical Breakdown:
+1. **Persistent Left Sidebar & Slicers**:
+   - Displays the **`HR Analytics` / `Workforce insights`** branding, 3 navigation buttons (**`Overview`** highlighted in teal), and 3 dropdown slicers: **`Year`** (`All`), **`Department`** (`All`), and **`Career Level`** (`All`).
+2. **8-Card Multi-Accent KPI Grid (2×4 — Tasks 8.1–8.4)**:
+   - **Row 1**: **`Total_Headcount`** (`50K`, teal) • **`Active_Headcount`** (`41K`, amber) • **`Attrition_Rate_%`** (`12.7%`, violet) • **`Avg_Salary`** (`69.85K`, coral/rose).
+   - **Row 2**: **`Gender_Diversity_Ratio`** (`55.31%`, sky blue) • **`High_Performer_%`** (`12.4%`, lime green) • **`Avg_Tenure`** (`4.45`, orange) • **`Sum of Total_Training_Cost`** (`1.40T`, fuchsia).
+   - *Note*: The 8th card displays the summed aggregation of the `Total_Training_Cost` measure across employee rows (`1.40T`); the true cumulative expenditure across all 50,000 sessions is **`$27.93M`**, shown by department on Page 3 (`Sum of Training Cost`).
+3. **Active Headcount by Department (Horizontal Bar Chart — Bottom Left)**:
+   - Sorted descending in Teal (`#2DD4BF`) with direct data labels.
+   - Highlights workforce concentration in **Production (`26.7K`)**, **IT/IS (`6.2K`)**, **Sales (`4.9K`)**, **Software Engineering (`1.5K`)**, **Admin Offices (`1.3K`)**, and **Executive Office (`0.4K`)**.
+4. **Active Headcount by Career Level (Donut Chart — Bottom Right)**:
+   - Visualizes active seniority distribution based on `Career_Level_Band`, with **`41K`** centered inside the ring.
+   - **Senior Level (`26K`, `64.11%`)** in teal and **Mid Level (`15K`, `35.89%`)** in amber.
 
 ---
 
-### Exhibit 2: Page 2 — Attrition Analysis (Tasks 7, 9, 10.6)
+### Exhibit 2: Page 2 — Attrition Analysis
+> **Screenshot File**: [`Images/2. Attrition.png`](Images/2.%20Attrition.png)  
+> **Dimensions**: `1433 x 805` | **Visual Layout**: Left Sidebar Navigation & Slicers, 2 Wide KPI Cards, Clustered Column Chart, Bar Chart & Smooth Line Chart
 
-![HR Attrition Analysis Dashboard](assets/page2.png)
+<div align="center">
+  <img src="Images/2.%20Attrition.png" width="95%" alt="HR Analytics Attrition Analysis Dashboard" />
+</div>
 
-#### 🔍 Technical & Analytical Breakdown:
-* **Attrition KPI Cards**:
-  * **Terminated Count (`6K`)**: Displays `[Terminated_Count]`, isolating all separated personnel.
-  * **Attrition Rate (`12.7%`)**: Displays `[Attrition_Rate_%]`, serving as the primary retention benchmark.
-* **Annual Hiring vs. Same Period Last Year (Task 9.3)**:
-  * Clustered column chart plotting `[Total_Headcount]` (Current Year Hires) against `[New_Hires_SPLY]` across `DimDate[Year]` (2018–2024).
-  * Demonstrates steady onboarding from 2018 through 2022 (~10K hires annually), followed by a deliberate hiring reduction in 2023 (~5.5K) and 2024.
-* **Attrition Rate by Department (Tasks 9.1, 10.6)**:
-  * Horizontal bar chart ranking departmental turnover risk.
-  * Uncovers critical retention vulnerability: **Software Engineering** suffers the highest turnover at **~17.5%**, followed by **Production (~15.5%)** and **IT/IS (~8.2%)**, while **Admin Offices (~1.2%)** and **Sales (~3.2%)** maintain exceptional stability.
-* **Year-to-Date New Hires by Month (Task 9.4)**:
-  * Continuous line chart tracking `[YTD_New_Hires]` across `DimDate[Month_Name]` (sorted chronologically by `Month_Num`).
-  * Reveals distinct seasonal onboarding waves: steep recruitment surges occur in **Q4 (November–December)** and **mid-year (June–July)**, with sharp deceleration in **January–February**.
+#### Visual & Analytical Breakdown:
+1. **Left Sidebar & Slicers**:
+   - Navigation buttons with **`Attrition`** active in teal, paired with **`Year`** (`All`) and **`Department`** (`All`) dropdown slicers.
+2. **Attrition KPI Cards (Top Row)**:
+   - **`Terminated_Count`** (`6K`, coral/rose) isolating separated personnel.
+   - **`Attrition_Rate_%`** (`12.7%`, amber) serving as the enterprise retention benchmark.
+3. **Headcount and Prior-Year New Hires (Clustered Column Chart — Middle Left)**:
+   - Compares **`Total_Headcount`** (teal) against **`New_Hires_SPLY`** (amber) across **`2018`–`2024`**.
+   - Shows steady hiring near ~`10K`/year from 2019 through 2022, followed by a contraction in 2023 (~`5.5K`) and prior-year carry comparison into 2024.
+4. **Attrition Rate by Department (Horizontal Bar Chart — Middle Right)**:
+   - Ranks departmental turnover risk in Teal (`#2DD4BF`).
+   - **Software Engineering** records the highest attrition (~`17%`), followed by **Production** (~`15.5%`) and **IT/IS** (~`8%`), while **Sales** (~`3%`) and **Admin Offices** (~`1%`) maintain low turnover.
+5. **New Hires Trend by Month (Smooth Line Chart — Bottom Full Width)**:
+   - Plots **`YTD_New_Hires`** (teal) and **`Sum of Month_Num`** (amber) by **`Month_Name`** across all 12 months.
+   - Peaks appear in **December** (~`2.6K`), **November** (~`2.3K`), **October** (~`2.2K`), and **July** (~`1.5K`), while **January** and **February** sit below `0.5K`. *(Months on this axis are currently ordered alphabetically rather than by `Month_Num`, which can be sorted chronologically in Power BI via Column Tools → Sort by Column.)*
 
 ---
 
-### Exhibit 3: Page 3 — Compensation & Training Investment (Tasks 6, 9, 10.7)
+### Exhibit 3: Page 3 — Compensation & Training
+> **Screenshot File**: [`Images/3. Compensation.png`](Images/3.%20Compensation.png)  
+> **Dimensions**: `1442 x 805` | **Visual Layout**: Left Sidebar Navigation & Slicers, Bar Chart, Donut Chart, Column Chart, Audit Table & 2 Matrix Visuals
 
-![HR Compensation & Training Dashboard](assets/page3.png)
+<div align="center">
+  <img src="Images/3.%20Compensation.png" width="95%" alt="HR Analytics Compensation & Training Dashboard" />
+</div>
 
-#### 🔍 Technical & Analytical Breakdown:
-* **Average Salary by Department & Benchmark (Task 9.2)**:
-  * Clustered horizontal bar chart comparing `[Avg_Salary]` and `[Dept_Avg_Salary_AEXCEPT]` across departments.
-  * Illustrates technical salary leadership: **Software Engineering leads at $71,684.99**, followed by **Sales ($70,255.02)**, **Production ($69,882.77)**, and **IT/IS ($69,515.46)**.
-* **Department Salary & Performance Ranking Table (Tasks 7.2, 9.7)**:
-  * Cross-tabulated audit table displaying `DepartmentType`, `Active_Headcount`, `Avg_Salary`, `Salary_Rank_Dept`, and `High_Performer_%`.
-  * Ranks departments from highest paying (Rank 1: Software Engineering) to lowest paying (Rank 6: Executive Office).
-  * Reveals that **Admin Offices** boasts the highest proportion of top performers (**20.8%**) despite ranking 5th in average compensation ($67,384.67).
-* **Average Salary Donut Distribution**:
-  * Shows balanced proportional payroll allocation centered around the corporate benchmark of **$69.85K**.
-* **Sum of Training Cost by Department (Tasks 5.6, 9.7)**:
-  * Column chart illustrating training investment allocation.
-  * **Production dominates corporate training spend (> $18.6M)** due to heavy operational compliance and safety certifications, followed by **IT/IS (~$3.6M)** and **Sales (~$3.1M)**.
-* **Performance Distribution by Department Matrix (Task 9.6)**:
-  * Matrix visual cross-tabulating departments against performance classifications (`Needs Improvement` vs. `Meets/Exceeds`).
-  * Identifies 2,409 employees requiring active performance coaching or bench intervention.
+#### Visual & Analytical Breakdown:
+1. **Left Sidebar & Slicers**:
+   - Navigation buttons with **`Compensation`** active in teal, paired with **`Salary Band`** (`All`) and **`Career Level`** (`All`) dropdown slicers.
+2. **Average Salary by Department (Horizontal Bar Chart — Top Left)**:
+   - Plots **`Avg_Salary`** and **`Dept_Avg_Salary_AEXCEPT`** by **`DepartmentType`** in teal.
+   - Highlights tight pay clustering led by **Software Engineering (`$71.68K`)**, **Sales (`$70.26K`)**, **Production (`$69.88K`)**, **IT/IS (`$69.52K`)**, **Admin Offices (`$67.38K`)**, and **Executive Office (`$67.35K`)**.
+3. **Salary Comparison by Department (Donut Chart — Top Center)**:
+   - Multi-accent donut ring centered on the corporate average salary (**`69.85K`**), showing near-equal proportional shares across all 6 departments (`16.19%` to `17.23%`).
+4. **Training Cost by Department (Vertical Column Chart — Top Right)**:
+   - Plots **`Sum of Training Cost`** by **`DepartmentType`** in teal.
+   - **Production** leads training investment (~**`$19M`**), followed by **IT/IS** (~`$3.8M`), **Sales** (~`$3.1M`), **Software Engineering** (~`$1M`), **Admin Offices** (~`$0.7M`), and **Executive Office** (~`$0.2M`).
+5. **Department Summary (Table — Bottom Left)**:
+   - Dark-slate table with teal headers sorted ascending by **`Salary_Rank_Dept`**, displaying `Active_Headcount`, `Avg_Salary`, `Salary_Rank_Dept`, and `High_Performer_%`.
+   - Totals: **`41054`** active employees, **`69,853.64`** avg salary, rank **`4`**, and **`12.4%`** high performers.
+6. **Headcount by Performance (Matrix — Bottom Center)**:
+   - Cross-tabulates `DepartmentType` against `Needs Improvement` (`2,409`) and `Unknown` (`38,645`), totaling **`41,054`** active staff (led by **Production** with `1,907` needing improvement).
+7. **Average Salary by Employment Type (Matrix — Bottom Right)**:
+   - Cross-tabulates `DepartmentType` across **`Contract`** (`70,750.77`), **`Full-Time`** (`70,484.28`), and **`Part-Time`** (`68,209.95`), totaling **`69,853.64`**. *(Currently shares the visual header text `Headcount by Performance` in the layout.)*
 
 ---
 
@@ -676,12 +685,12 @@ The dashboard adheres to an executive visual design system optimized for corpora
 | **7.1–7.3** | FILTER & Dynamic RANKX | Built `Senior_Headcount` (8+ yrs), `Salary_Rank_Dept`, and `Training_Cost_Rank`. | **Completed** |
 | **7.4–7.7** | Time Intelligence Ramps | Formulated `YTD_New_Hires`, `New_Hires_SPLY`, `New_Hires_YoY_%`, and `Hires_Prior_3M`. | **Completed** |
 | **7.8** | Attrition Time Intelligence | Built `Attrition_Rate_YTD` activating inactive relationship via `USERELATIONSHIP()`. | **Completed** |
-| **8.1–8.4** | Build 8 KPI Cards | Constructed 2×4 KPI banner with standardized fonts (28 pt bold `#4A4A4A`), 1 pt borders, and clean formatting. | **Completed** |
-| **9.1–9.8** | Construct Core Visuals | Built Bar, Column, Donut, Line, Matrix, and Audit Table visuals using Crimson (`#C0272D`) theme. | **Completed** |
-| **10.1–10.4**| Multi-Dimensional Slicers | Integrated Year tile, Department dropdown, and Career Level tile slicers; verified filter context. | **Completed** |
-| **10.5** | Page 1: Workforce Overview | Completed executive overview page with KPI banner, headcount distribution, and career level mix. | **Completed** |
-| **10.6** | Page 2: Attrition Analysis | Completed turnover analysis page with SPLY hiring ramps, seasonal lines, and departmental turnover bars. | **Completed** |
-| **10.7** | Page 3: Compensation & Training | Completed compensation review page with salary rankings, training costs, and performance matrix. | **Completed** |
+| **8.1–8.4** | Build 8 KPI Cards | Constructed 2×4 multi-accent KPI grid using `MidnightHR` theme (`DIN` 32 pt values, `#1A1D27` cards, `#2A2F3D` rounded borders). | **Completed** |
+| **9.1–9.8** | Construct Core Visuals | Built Bar, Column, Donut, Line, Matrix, and Audit Table visuals using the `MidnightHR` dark theme palette (`#2DD4BF` primary accent). | **Completed** |
+| **10.1–10.4**| Multi-Dimensional Slicers | Integrated persistent left-sidebar dropdown slicers (`Year`, `Department`, `Career Level`, `Salary Band`); verified filter context. | **Completed** |
+| **10.5** | Page 1: Workforce Overview | Completed dark-mode overview page (`1920 × 1080`) with KPI grid, headcount distribution, and career level donut. | **Completed** |
+| **10.6** | Page 2: Attrition Analysis | Completed turnover analysis page with SPLY hiring columns, monthly trend line, and departmental attrition bars. | **Completed** |
+| **10.7** | Page 3: Compensation & Training | Completed compensation review page with salary benchmark, donut, training cost columns, summary table, and 2 matrices. | **Completed** |
 
 ---
 
@@ -691,35 +700,59 @@ The dashboard adheres to an executive visual design system optimized for corpora
 - [x] **Date Table Integrity**: `DimDate` validated with contiguous date ranges from `2018-01-01` to `2024-12-31` with zero nulls. Marked officially as Date Table.
 - [x] **Relationship Ambiguity**: Verified that only one relationship between `DimDate` and `EmployeeMaster` is active (`DateOfJoining`), preventing bidirectional loops.
 - [x] **Context Transition Verification**: Confirmed `Above_Avg_Salary_Flag` utilizes `ALL(EmployeeMaster)` to avoid self-referential row comparisons.
-- [x] **Data Type & Precision**: All currency metrics formatted as `$#,##0`; all rates formatted as `0.0%`; whole headcount metrics formatted with thousand separators.
-- [x] **Visual Consistency**: Verified all visual headers match 12 pt bold Charcoal (`#4A4A4A`) with snap-to-grid alignment.
+- [x] **Data Type & Precision**: All currency metrics formatted cleanly; all rates formatted as `0.0%`; whole headcount metrics formatted with thousand separators.
+- [x] **Visual Consistency**: Verified all 3 pages share the `MidnightHR` custom theme, `1920 × 1080` canvas, `#151823` table headers, and persistent left-sidebar navigation.
 
 ---
 
-## 📁 Repository File Inventory
+## 🚀 Quickstart: How to Run & Reproduce This Project
 
-```
-PR 4/
-├── assets/
-│   ├── page1.png                     --> Screenshot: Page 1 — Workforce Overview
-│   ├── page2.png                     --> Screenshot: Page 2 — Attrition Analysis
-│   └── page3.png                     --> Screenshot: Page 3 — Compensation & Training
-├── Dataset/
-│   ├── employee_data.csv             --> Master Employee Records (50,000 rows)
-│   ├── employee_engagement_survey_data.csv --> Pulse Survey Records (50,000 rows)
-│   ├── performance_data.csv          --> Historical Review Records (50,000 rows)
-│   ├── recruitment_data.csv          --> Applicant Tracking Records (50,000 rows)
-│   └── training_and_development_data.csv   --> Training Investment Records (50,000 rows)
-├── PR 4.pbix                         --> Power BI Production File (Models, Measures, Visuals)
-└── README.md                         --> Enterprise Technical BI Documentation
-```
+1. **Install Prerequisites**:
+   - Download and install **[Microsoft Power BI Desktop](https://powerbi.microsoft.com/desktop/)** (2026 release recommended for `Fluent2` / PBIR compatibility).
+2. **Clone or Download the Repository**:
+   ```bash
+   git clone <repository-url>
+   cd "PR 4"
+   ```
+3. **Open the Power BI Report**:
+   - Double-click **`PR_4.pbix`** to open the full 3-page dashboard with the embedded VertiPaq data model, `MidnightHR` dark theme, and all DAX measures pre-loaded.
+4. **Refresh Data Sources (Optional)**:
+   - Navigate to **Transform data → Data source settings** and point the 5 CSV source paths to your local `Dataset/` directory if you move the folder.
+   - Click **Refresh** to reload all 250,000 rows across `EmployeeMaster`, `Training`, `EngagementSurvey`, `Performance`, and `Recruitment`.
+
+---
+
+## 📦 Repository File Inventory
+
+| File / Directory Path | File Type | Size on Disk | Description |
+| :--- | :---: | :---: | :--- |
+| **[`PR_4.pbix`](PR_4.pbix)** | Power BI File | `6.5 MB` | Complete Power BI Desktop report containing the redesigned `MidnightHR` dark-mode UI, tabular VertiPaq model, 3 report pages (`1920 × 1080`), left-sidebar navigation, and all DAX measures. |
+| **[`Dataset/`](Dataset/)** | Directory | `30.7 MB` | Holds all 5 raw HR CSV source datasets (50,000 records each; 250,000 total rows). |
+| ├── [`Dataset/employee_data.csv`](Dataset/employee_data.csv) | Raw Dataset | `13.5 MB` | Master employee dimension (`EmployeeMaster`) with demographics, tenure dates, salary, department, and status (50,000 rows). |
+| ├── [`Dataset/recruitment_data.csv`](Dataset/recruitment_data.csv) | Raw Dataset | `10.0 MB` | Standalone candidate acquisition funnel (`Recruitment`) with application status and job titles (50,000 rows). |
+| ├── [`Dataset/training_and_development_data.csv`](Dataset/training_and_development_data.csv) | Raw Dataset | `4.5 MB` | Employee training logs (`Training`) covering programs, outcomes, durations, and costs (50,000 rows). |
+| ├── [`Dataset/performance_data.csv`](Dataset/performance_data.csv) | Raw Dataset | `1.6 MB` | Historical quarterly performance review logs (`Performance`) across employees (50,000 rows). |
+| └── [`Dataset/employee_engagement_survey_data.csv`](Dataset/employee_engagement_survey_data.csv) | Raw Dataset | `1.1 MB` | Pulse survey sentiment (`EngagementSurvey`) with engagement, satisfaction, and work-life scores (50,000 rows). |
+| **[`Images/`](Images/)** | Directory | `338.7 KB` | High-resolution screenshots capturing the redesigned `MidnightHR` dark-mode UI across all 3 report pages. |
+| ├── [`1. Overview.png`](Images/1.%20Overview.png) | PNG Image | `102.9 KB` | Exhibit 1: Page 1 — Workforce Overview (`1432 x 801`) with sidebar nav, 8 KPI cards, department bar chart, and career level donut. |
+| ├── [`2. Attrition.png`](Images/2.%20Attrition.png) | PNG Image | `86.2 KB` | Exhibit 2: Page 2 — Attrition Analysis (`1433 x 805`) with 2 KPI cards, SPLY hiring columns, attrition rate bars, and monthly trend line. |
+| └── [`3. Compensation.png`](Images/3.%20Compensation.png) | PNG Image | `149.6 KB` | Exhibit 3: Page 3 — Compensation & Training (`1442 x 805`) with salary benchmark bar, donut, training cost columns, summary table, and matrices. |
+| **[`README.md`](README.md)** | Documentation | `~50 KB` | Enterprise technical BI documentation, DAX formulations, Mermaid ER diagram, redesigned UI showcase, and strategic HR insights. |
 
 ---
 
 ## 👤 Project Metadata & Author Information
 
-* **Project Title**: Power BI Practical Project 4 (PR 4) — Enterprise HR Workforce & Talent Analytics
+* **Project Title**: Enterprise HR Workforce & Talent Analytics Dashboard
+* **Weekly Task Assignment**: Power BI Practical Project 4 (`PR 4`)
 * **Author**: Krishna
-* **Primary Tools**: Microsoft Power BI Desktop, Power Query (M), DAX, Mermaid.js
-* **Domain**: Human Resources, People Analytics & Workforce Planning
-* **Dataset Scope**: 250,000 Records (5 relational tables, 50k rows each)
+* **Primary Tools**: Microsoft Power BI Desktop (`PR_4.pbix`), Power Query (M), DAX, Mermaid.js
+* **Domain Specialization**: Human Resources, People Analytics & Workforce Planning
+* **Dataset Scope**: 250,000 Records (5 relational tables, 50,000 rows each)
+* **Theme**: Custom `MidnightHR` Dark Theme (`1920 × 1080`)
+
+---
+
+<div align="center">
+  <b>Built with Microsoft Power BI Desktop • MidnightHR Dark Theme • 2026</b>
+</div>
